@@ -469,12 +469,9 @@ namespace CollectaMundo.DomainLogic.Import
                         _ => throw new InvalidOperationException($"Cannot create location '{name}'. Imported type '{rawType}' is unsupported. Expected 'Deck' or 'Storage'.")
                     };
 
-                    if (previousType.HasValue && previousType.Value != importedType)
-                    {
-                        throw new InvalidOperationException($"Cannot create location '{name}'. The import file specifies both 'Deck' and 'Storage' for this location.");
-                    }
-
-                    typesByName[name] = importedType;
+                    typesByName[name] = previousType.HasValue && previousType.Value != importedType
+                        ? CardLocationType.Storage
+                        : importedType;
                 }
             }
 

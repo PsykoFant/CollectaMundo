@@ -5,13 +5,14 @@ using CollectaMundo.DomainLogic.Shared;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
-using System.Windows;
 
 namespace CollectaMundo.ViewModels.Import.ImportSteps
 {
     public partial class ImportStep08_LanguageMappingViewModel : ObservableObject, IImportStepViewModel
     {
         private readonly ImportViewModel _parent;
+        private readonly Task _initializationTask;
+
 
         // --------------------------------------------
         // Constructor
@@ -19,16 +20,12 @@ namespace CollectaMundo.ViewModels.Import.ImportSteps
         public ImportStep08_LanguageMappingViewModel(ImportViewModel parent)
         {
             _parent = parent;
-            Initialize();
+            _initializationTask = InitializeAsync();
         }
 
         // --------------------------------------------
         // Initialization
         // --------------------------------------------
-        private void Initialize()
-        {
-            _ = InitializeAsync();
-        }
         private async Task InitializeAsync()
         {
             var csvHeader = _parent.AdditionalMappings.First(m => m.FieldToMap == ImportField.Language).SelectedCsvHeader!;
@@ -81,6 +78,7 @@ namespace CollectaMundo.ViewModels.Import.ImportSteps
         // --------------------------------------------
         public async Task<OperationResult> OnPrimaryAction()
         {
+            await _initializationTask;
             IsStepContentVisible = false;
             return await _parent.AfterStep8Action();
         }

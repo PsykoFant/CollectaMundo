@@ -1,34 +1,12 @@
 ﻿using CollectaMundo.ApplicationServices.Shared.Operation;
 using CollectaMundo.ViewModels.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
-using System.Windows;
 
 namespace CollectaMundo.ViewModels.Import.ImportSteps
 {
-    public partial class ImportStep10_SummaryViewModel : ObservableObject, IImportStepViewModel
+    public partial class ImportStep10_SummaryViewModel(ImportViewModel parent) : ObservableObject, IImportStepViewModel
     {
-        private readonly ImportViewModel _parent;
-
-        // --------------------------------------------
-        // Constructor
-        // --------------------------------------------
-        public ImportStep10_SummaryViewModel(ImportViewModel parent)
-        {
-            _parent = parent;
-            Initialize();
-        }
-
-        // --------------------------------------------
-        // Initialization
-        // --------------------------------------------
-        private void Initialize()
-        {
-            _ = InitializeAsync();
-        }
-        private async Task InitializeAsync()
-        {
-            await _parent.PrepareSummaryAsync();
-        }
+        private readonly ImportViewModel _parent = parent;
 
         // --------------------------------------------
         // UI Text & Visibility

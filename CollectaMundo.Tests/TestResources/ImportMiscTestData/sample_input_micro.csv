@@ -1,4 +1,2 @@
-uuid;condition;finish;language;location;locationType;cardsOwned;cardsForTrade
-42c7424d-7b38-5722-86a1-2a7bf1ae1fef;Near Mint;nonfoil;English;Valid Shelf;Storage;1;0
-42c7424d-7b38-5722-86a1-2a7bf1ae1fef;Near Mint;nonfoil;English;Conflict Box;Deck;1;0
-42c7424d-7b38-5722-86a1-2a7bf1ae1fef;Near Mint;nonfoil;English;Conflict Box;Storage;1;0
+uuid;location;locationType;cardsOwned
+42c7424d-7b38-5722-86a1-2a7bf1ae1fef;Unsupported Type Test;Binder;1

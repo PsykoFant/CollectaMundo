@@ -145,41 +145,30 @@ namespace CollectaMundo.ViewModels.Import
         {
             CardImageSelectionRequested?.Invoke(this, new OracleCardImageSelectionRequest(Uuid: uuid));
         }
-        public async Task PrepareSummaryAsync()
+        private async Task PrepareSummaryAsync()
         {
-            try
-            {
-                IsProcessing = true;
+            Progress.ProgressBarVisible.Report(true);
+            Progress.Detail.Report("Resolving import items...");
+            Progress.Percent.Report(0);
 
-                Progress.ProgressBarVisible.Report(true);
-                Progress.Detail.Report("Resolving import items...");
-                Progress.Percent.Report(0);
+            var token = _userPromptService.CreateOperationCancellationToken();
 
-                var token = _userPromptService.CreateOperationCancellationToken();
-                ResolvedImportItems = await _importService.ResolveImportItemsStrictAsync(ImportCardList, AdditionalMappings, ConditionMappings, FinishMappings, LanguageMappings, LocationMappings, ShouldCreateMissingLocationsDuringImport, token);
+            var resolvedItems = await _importService.ResolveImportItemsStrictAsync(
+                ImportCardList, AdditionalMappings, ConditionMappings, FinishMappings,
+                LanguageMappings, LocationMappings, ShouldCreateMissingLocationsDuringImport, token);
 
-                Progress.Detail.Report("Building summary...");
-                Summary = _importService.BuildImportSummary(ResolvedImportItems, ImportCardList, NameSetMappings, AdditionalMappings, ConditionMappings, FinishMappings, LanguageMappings, LocationMappings);
-                Progress.ProgressBarVisible.Report(false);
-            }
-            catch (OperationCanceledException)
-            {
-                // Decide your policy: stay on Summary but show cancelled,
-                // or navigate to Finish.
-                Progress.Detail.Report("Cancelled.");
-                IsImportFailVisible = true;
-            }
-            catch (Exception ex)
-            {
-                Progress.Detail.Report($"Failed: {ex.Message}");
-                IsImportFailVisible = true;
-                Debug.WriteLine($"[PrepareSummaryAsync] {ex}");
-            }
-            finally
-            {
-                IsProcessing = false;
-                _userPromptService.DisposeOperationCancellationToken();
-            }
+            token.ThrowIfCancellationRequested();
+
+            Progress.Detail.Report("Building summary...");
+
+            var summary = _importService.BuildImportSummary(
+                resolvedItems, ImportCardList, NameSetMappings, AdditionalMappings,
+                ConditionMappings, FinishMappings, LanguageMappings, LocationMappings);
+
+            token.ThrowIfCancellationRequested();
+
+            ResolvedImportItems = resolvedItems;
+            Summary = summary;
         }
         public Task<OperationResult> SaveUnimportableItemsAsync()
         {
@@ -269,7 +258,6 @@ namespace CollectaMundo.ViewModels.Import
                 return ImportCardList.Select(item => item.CsvFields.TryGetValue(csvHeader, out var val) ? val?.Trim() : null).Any(v => !string.IsNullOrWhiteSpace(v));
             }
         }
-
         private ImportStep _currentStep = ImportStep.Start;
         public void GoToStep(ImportStep step)
         {
@@ -431,32 +419,23 @@ namespace CollectaMundo.ViewModels.Import
         }
         public Task<OperationResult> AfterStep5Action()
         {
-            var next = GetNextAdditionalFieldStep();
-            GoToStep(next ?? ImportStep.Summary);
-            return Task.FromResult(new OperationResult(OperationResultCode.Success, "Field mappings processed."));
+            return CompleteMappingStepAsync(GetNextAdditionalFieldStep(), "Field mappings processed.");
         }
         public Task<OperationResult> AfterStep6Action()
         {
-            var next = GetNextAdditionalFieldStep(ImportField.Condition);
-            GoToStep(next ?? ImportStep.Summary);
-            return Task.FromResult(new OperationResult(OperationResultCode.Success, "Condition mappings processed."));
+            return CompleteMappingStepAsync(GetNextAdditionalFieldStep(ImportField.Condition), "Condition mappings processed.");
         }
         public Task<OperationResult> AfterStep7Action()
         {
-            var next = GetNextAdditionalFieldStep(ImportField.CardFinish);
-            GoToStep(next ?? ImportStep.Summary);
-            return Task.FromResult(new OperationResult(OperationResultCode.Success, "Finish mappings processed."));
+            return CompleteMappingStepAsync(GetNextAdditionalFieldStep(ImportField.CardFinish), "Finish mappings processed.");
         }
         public Task<OperationResult> AfterStep8Action()
         {
-            var next = GetNextAdditionalFieldStep(ImportField.Language);
-            GoToStep(next ?? ImportStep.Summary);
-            return Task.FromResult(new OperationResult(OperationResultCode.Success, "Language mappings processed."));
+            return CompleteMappingStepAsync(GetNextAdditionalFieldStep(ImportField.Language), "Language mappings processed.");
         }
         public Task<OperationResult> AfterStep9Action()
         {
-            GoToStep(ImportStep.Summary);
-            return Task.FromResult(new OperationResult(OperationResultCode.Success, "Location mappings processed."));
+            return CompleteMappingStepAsync(null, "Location mappings processed.");
         }
         public async Task<OperationResult> AfterStep10Action()
         {
@@ -483,6 +462,22 @@ namespace CollectaMundo.ViewModels.Import
         {
             EndImport();
             return Task.FromResult(new OperationResult(OperationResultCode.Success, "Cleanup completed"));
+        }
+
+        // Shared helper method to determine next step after a mapping step is completed
+        private async Task<OperationResult> CompleteMappingStepAsync(ImportStep? nextStep, string successMessage)
+        {
+            if (nextStep is ImportStep next)
+            {
+                GoToStep(next);
+            }
+            else
+            {
+                await PrepareSummaryAsync();
+                GoToStep(ImportStep.Summary);
+            }
+
+            return new OperationResult(OperationResultCode.Success, successMessage);
         }
         #endregion
 
@@ -524,12 +519,6 @@ namespace CollectaMundo.ViewModels.Import
                     return;
                 }
 
-                if (result.Code != OperationResultCode.Success)
-                {
-                    IsImportFailVisible = true;
-                    IsCancelVisible = false;
-                }
-
                 ClearProgress();
                 switch (result.Code)
                 {
@@ -547,17 +536,14 @@ namespace CollectaMundo.ViewModels.Import
                         break;
 
                     case OperationResultCode.Empty:
-                        Progress.Headline.Report("Import Failed!");
-                        Progress.Detail.Report(result.Message);
-                        GoToStep(ImportStep.Finish);
-                        Debug.WriteLine($"{stepName} resulted in empty data: {result.Message}");
-                        break;
-
                     case OperationResultCode.Error:
+                        IsCancelVisible = false;
+                        GoToStep(ImportStep.Finish);
+                        IsImportFailVisible = true;
+
                         Progress.Headline.Report("Import Failed!");
                         Progress.Detail.Report(result.Message);
-                        GoToStep(ImportStep.Finish);
-                        Debug.WriteLine($"{stepName} failed: {result.Message}");
+                        Debug.WriteLine($"{stepName} ended with {result.Code}: {result.Message}");
                         break;
 
                     case OperationResultCode.CancelledByUser:
@@ -590,10 +576,10 @@ namespace CollectaMundo.ViewModels.Import
             IsCancelVisible = false;
             CardImagePanelVisibilityRequested?.Invoke(this, false);
             _userPromptService.CancelActiveOperation();
+            GoToStep(ImportStep.Finish);
             IsImportFailVisible = true;
             Progress.Headline.Report("Import cancelled");
             Progress.Detail.Report("User cancellation - no cards imported to collection.");
-            GoToStep(ImportStep.Finish);
         }
         private void ClearProgress()
         {
