@@ -56,16 +56,25 @@
         </Grid>
 
         <!-- ================= FIELD MAPPINGS ================= -->
-        <GroupBox Grid.Row="1" Header="Field mappings" Margin="0,0,0,15">
-            <ItemsControl ItemsSource="{Binding Summary.FieldMappings}">
+        <GroupBox Grid.Row="1" Header="Field mappings" Margin="0,0,0,15"
+          HorizontalContentAlignment="Stretch">
+            <ItemsControl ItemsSource="{Binding Summary.FieldMappings}"
+                  Grid.IsSharedSizeScope="True">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <StackPanel Orientation="Horizontal" Margin="0,2">
-                            <TextBlock Text="{Binding Field}"
-                                   FontWeight="Bold"/>
-                            <TextBlock Text=" → " Margin="6,0"/>
-                            <TextBlock Text="{Binding CsvHeader}"/>
-                        </StackPanel>
+                        <Grid Margin="0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="FieldName"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="{Binding Field}"
+                               FontWeight="Bold"/>
+                            <TextBlock Grid.Column="1" Text="→" Margin="6,0"/>
+                            <TextBlock Grid.Column="2" Text="{Binding CsvHeader}"
+                               TextWrapping="Wrap"/>
+                        </Grid>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
