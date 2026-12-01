@@ -207,7 +207,7 @@ namespace CollectaMundo.Tests.ScenarioTests
             addtionalMappings[9].SelectedCsvHeader.Should().Be("For sale"); // CardsForTrade
 
             // Simulate clearing a mapping (should update the underlying ImportCardItem's AdditionalFieldsMapping for that field to null, but not affect the other fields)
-            addtionalMappings[4].SelectedCsvHeader = null; // Clear Comment mapping
+            addtionalMappings[5].SelectedCsvHeader = null; // Clear Comment mapping
 
             // Proceed to next step
             var step5Result = await step5.OnPrimaryAction();
@@ -721,12 +721,12 @@ namespace CollectaMundo.Tests.ScenarioTests
                 because: "step 5 should be active and progress label updated");
             step5.PrimaryActionButtonText.Should().Contain("Proceed");
 
-            step5.AdditionalMappings.Should().HaveCount(9);
+            step5.AdditionalMappings.Should().HaveCount(10);
             var addtionalMappings = step5.AdditionalMappings;
 
             // Check CsvFieldsMappings object is correctly initialized with expected fields to map
             addtionalMappings[0].FieldToMap.Should().Be(ImportField.Condition);
-            addtionalMappings[8].FieldToMap.Should().Be(ImportField.CardsForTrade);
+            addtionalMappings[9].FieldToMap.Should().Be(ImportField.CardsForTrade);
             addtionalMappings[0].CsvHeaders.Should().HaveCount(11);
 
             // Assert CSV headers pre-selected
@@ -739,7 +739,7 @@ namespace CollectaMundo.Tests.ScenarioTests
             addtionalMappings[6].SelectedCsvHeader.Should().Be(null);
 
             // Select a value for cards for trade
-            addtionalMappings[8].SelectedCsvHeader = "TilSalg";
+            addtionalMappings[9].SelectedCsvHeader = "TilSalg";
 
             // Clear CardFinish mapping so we use defaults for everything except cards for trade
             addtionalMappings[1].SelectedCsvHeader = null;
@@ -773,9 +773,9 @@ namespace CollectaMundo.Tests.ScenarioTests
             summary.FieldMappings[1].CsvHeader.Should().Be("No value chosen for field CardFinish - using default value: \"nonfoil\" for all imports");
             summary.FieldMappings[2].CsvHeader.Should().Be("No value chosen for field Language - using default value: \"English\" for all imports");
             summary.FieldMappings[3].CsvHeader.Should().Be("No value chosen for field Location - using default value: \"blank\" for all imports"); ;
-            summary.FieldMappings[4].CsvHeader.Should().Be("No value chosen for field Comment - using default value: \"blank\" for all imports"); ;
-            summary.FieldMappings[7].CsvHeader.Should().Be("No value chosen for field CardsOwned - using default value: \"1\" for all imports"); ;
-            summary.FieldMappings[8].CsvHeader.Should().Be("Mapped to field: TilSalg");
+            summary.FieldMappings[5].CsvHeader.Should().Be("No value chosen for field Comment - using default value: \"blank\" for all imports"); ;
+            summary.FieldMappings[8].CsvHeader.Should().Be("No value chosen for field CardsOwned - using default value: \"1\" for all imports"); ;
+            summary.FieldMappings[9].CsvHeader.Should().Be("Mapped to field: TilSalg");
 
             // Check value mappings 
             summary.ValueMappings[0].Field.Should().Be(ImportField.None);
@@ -1048,15 +1048,15 @@ namespace CollectaMundo.Tests.ScenarioTests
                 because: "step 5 should be active and progress label updated");
             step5.PrimaryActionButtonText.Should().Contain("Proceed");
 
-            step5.AdditionalMappings.Should().HaveCount(9);
+            step5.AdditionalMappings.Should().HaveCount(10);
             var additionalMappings = step5.AdditionalMappings;
 
             // Check CsvFieldsMappings object is correctly initialized with expected fields to map
             additionalMappings[0].FieldToMap.Should().Be(ImportField.Condition);
-            additionalMappings[5].FieldToMap.Should().Be(ImportField.SellPrice);
-            additionalMappings[6].FieldToMap.Should().Be(ImportField.SellPriceCurrency);
-            additionalMappings[7].FieldToMap.Should().Be(ImportField.CardsOwned);
-            additionalMappings[8].FieldToMap.Should().Be(ImportField.CardsForTrade);
+            additionalMappings[6].FieldToMap.Should().Be(ImportField.SellPrice);
+            additionalMappings[7].FieldToMap.Should().Be(ImportField.SellPriceCurrency);
+            additionalMappings[8].FieldToMap.Should().Be(ImportField.CardsOwned);
+            additionalMappings[9].FieldToMap.Should().Be(ImportField.CardsForTrade);
             additionalMappings[0].CsvHeaders.Should().HaveCount(3);
 
             // Assert CSV headers pre-selected
@@ -1125,9 +1125,9 @@ namespace CollectaMundo.Tests.ScenarioTests
             summary.FieldMappings[1].CsvHeader.Should().Be("No value chosen for field CardFinish - using default value: \"nonfoil\" for all imports");
             summary.FieldMappings[2].CsvHeader.Should().Be("No value chosen for field Language - using default value: \"English\" for all imports");
             summary.FieldMappings[3].CsvHeader.Should().Be("Mapped to field: Location");
-            summary.FieldMappings[4].CsvHeader.Should().Be("No value chosen for field Comment - using default value: \"blank\" for all imports");
-            summary.FieldMappings[7].CsvHeader.Should().Be("No value chosen for field CardsOwned - using default value: \"1\" for all imports");
-            summary.FieldMappings[8].CsvHeader.Should().Be("No value chosen for field CardsForTrade - using default value: \"0\" for all imports");
+            summary.FieldMappings[5].CsvHeader.Should().Be("No value chosen for field Comment - using default value: \"blank\" for all imports");
+            summary.FieldMappings[8].CsvHeader.Should().Be("No value chosen for field CardsOwned - using default value: \"1\" for all imports");
+            summary.FieldMappings[9].CsvHeader.Should().Be("No value chosen for field CardsForTrade - using default value: \"0\" for all imports");
 
             // Check value mappings 
             summary.ValueMappings[0].Field.Should().Be(ImportField.Location);
@@ -1346,7 +1346,7 @@ namespace CollectaMundo.Tests.ScenarioTests
             step2.IdMappings.Should().HaveCount(1);
             var mapping = step2.IdMappings[0];
 
-            mapping.CsvHeaders.Should().HaveCount(6);
+            mapping.CsvHeaders.Should().HaveCount(7);
 
             // Map to UUID Id
             mapping.SelectedCsvHeader = "UUID";
@@ -1377,7 +1377,7 @@ namespace CollectaMundo.Tests.ScenarioTests
             step5.PrimaryActionButtonText.Should().Contain("Proceed");
 
             // Check CsvFieldsMappings object is correctly initialized with expected fields to map
-            step5.AdditionalMappings.Should().HaveCount(9);
+            step5.AdditionalMappings.Should().HaveCount(10);
             var additionalMappings = step5.AdditionalMappings;
 
             foreach (var m in additionalMappings)
@@ -1386,26 +1386,34 @@ namespace CollectaMundo.Tests.ScenarioTests
             }
 
             additionalMappings[0].FieldToMap.Should().Be(ImportField.Condition);
-            additionalMappings[5].FieldToMap.Should().Be(ImportField.SellPrice);
-            additionalMappings[6].FieldToMap.Should().Be(ImportField.SellPriceCurrency);
-            additionalMappings[7].FieldToMap.Should().Be(ImportField.CardsOwned);
-            additionalMappings[8].FieldToMap.Should().Be(ImportField.CardsForTrade);
-            additionalMappings[0].CsvHeaders.Should().HaveCount(6);
+            additionalMappings[6].FieldToMap.Should().Be(ImportField.SellPrice);
+            additionalMappings[7].FieldToMap.Should().Be(ImportField.SellPriceCurrency);
+            additionalMappings[8].FieldToMap.Should().Be(ImportField.CardsOwned);
+            additionalMappings[9].FieldToMap.Should().Be(ImportField.CardsForTrade);
+            additionalMappings[0].CsvHeaders.Should().HaveCount(7);
 
             // Assert CSV headers pre-selected
+
+            var locationMapping = additionalMappings.Single(m => m.FieldToMap == ImportField.Location);
+            var locationTypeMapping = additionalMappings.Single(m => m.FieldToMap == ImportField.LocationType);
+
+
             additionalMappings[0].SelectedCsvHeader.Should().Be(null);
             additionalMappings[1].SelectedCsvHeader.Should().Be(null);
             additionalMappings[2].SelectedCsvHeader.Should().Be(null);
-            additionalMappings[3].SelectedCsvHeader.Should().Be(null);
-            additionalMappings[4].SelectedCsvHeader.Should().Be("Comment");
-            additionalMappings[5].SelectedCsvHeader = "Sell price";
-            additionalMappings[6].SelectedCsvHeader = "Sell price currency";
 
-            additionalMappings[7].SelectedCsvHeader.Should().BeNull();
+            locationMapping.SelectedCsvHeader.Should().BeNull();
+            locationTypeMapping.SelectedCsvHeader.Should().Be("locationType");
+
+            additionalMappings[5].SelectedCsvHeader.Should().Be("Comment");
+            additionalMappings[6].SelectedCsvHeader = "Sell price";
+            additionalMappings[7].SelectedCsvHeader = "Sell price currency";
+
             additionalMappings[8].SelectedCsvHeader.Should().BeNull();
+            additionalMappings[9].SelectedCsvHeader.Should().BeNull();
 
             // Map Location to "Sted" column
-            additionalMappings[3].SelectedCsvHeader = "Sted";
+            locationMapping.SelectedCsvHeader = "Sted";
 
             // Proceed to location mapping step
             var step5Result = await step5.OnPrimaryAction();
@@ -1467,11 +1475,12 @@ namespace CollectaMundo.Tests.ScenarioTests
             summary.FieldMappings[1].CsvHeader.Should().Be("No value chosen for field CardFinish - using default value: \"nonfoil\" for all imports");
             summary.FieldMappings[2].CsvHeader.Should().Be("No value chosen for field Language - using default value: \"English\" for all imports");
             summary.FieldMappings[3].CsvHeader.Should().Be("Mapped to field: Sted");
-            summary.FieldMappings[4].CsvHeader.Should().Be("Mapped to field: Comment");
-            summary.FieldMappings[5].CsvHeader.Should().Be("Mapped to field: Sell price");
-            summary.FieldMappings[6].CsvHeader.Should().Be("Mapped to field: Sell price currency");
-            summary.FieldMappings[7].CsvHeader.Should().Be("No value chosen for field CardsOwned - using default value: \"1\" for all imports");
-            summary.FieldMappings[8].CsvHeader.Should().Be("No value chosen for field CardsForTrade - using default value: \"0\" for all imports");
+            summary.FieldMappings[4].CsvHeader.Should().Be("Mapped to field: locationType");
+            summary.FieldMappings[5].CsvHeader.Should().Be("Mapped to field: Comment");
+            summary.FieldMappings[6].CsvHeader.Should().Be("Mapped to field: Sell price");
+            summary.FieldMappings[7].CsvHeader.Should().Be("Mapped to field: Sell price currency");
+            summary.FieldMappings[8].CsvHeader.Should().Be("No value chosen for field CardsOwned - using default value: \"1\" for all imports");
+            summary.FieldMappings[9].CsvHeader.Should().Be("No value chosen for field CardsForTrade - using default value: \"0\" for all imports");
 
             // Check value mappings 
             summary.ValueMappings[0].Field.Should().Be(ImportField.Location);
@@ -1512,7 +1521,7 @@ namespace CollectaMundo.Tests.ScenarioTests
             angel1.SellPriceCurrency.Should().Be("USD");
 
             // Angel collection identity 2 - should be imported with newly created location, comment and other fields using defaults
-            var angel2 = myCollectionInMemory.Single(c => c.Uuid == angelOfGlorysRiseUuid && c.SelectedLocationDisplayName == "Storage: Binder 2");
+            var angel2 = myCollectionInMemory.Single(c => c.Uuid == angelOfGlorysRiseUuid && c.SelectedLocationDisplayName == "Deck: Binder 2");
             angel2.Name.Should().Be("Angel of Glory's Rise");
             angel2.SelectedFinish.Should().Be("foil");
             angel2.Language.Should().Be("English");
@@ -1706,7 +1715,7 @@ namespace CollectaMundo.Tests.ScenarioTests
             cardLocations.Should().HaveCount(4);
             cardLocations.Should().Contain(x => x.Name == "Aggro Fish" && x.Type == "Deck");
             cardLocations.Should().Contain(x => x.Name == "Binder 1" && x.Type == "Storage");
-            cardLocations.Should().Contain(x => x.Name == "Binder 2" && x.Type == "Storage");
+            cardLocations.Should().Contain(x => x.Name == "Binder 2" && x.Type == "Deck");
             cardLocations.Should().Contain(x => x.Name == "Binder 3" && x.Type == "Storage");
 
             // Check that the location ids are present in the imported cards in memory, and that they match the location records in the database

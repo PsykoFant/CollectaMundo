@@ -50,6 +50,12 @@ namespace CollectaMundo.DomainLogic.Import
                 }
             }
 
+            // Special case: Location and LocationType are not guessable by header, only by value
+            if (field is ImportField.Location or ImportField.LocationType)
+            {
+                return null;
+            }
+
             // 2. Contains / fuzzy match
             foreach (var header in normalizedHeaders)
             {
@@ -115,7 +121,7 @@ namespace CollectaMundo.DomainLogic.Import
             [ImportField.CardFinish] = ["finish", "foiling", "card finish", "foil", "printing"],
             [ImportField.Language] = ["lang", "language"],
             [ImportField.Location] = ["location", "place", "storage", "binder", "shelf", "box", "deck"],
-            [ImportField.LocationType] = ["locationtype", "location type", "place type", "storage type", "binder type", "shelf type", "box type", "deck type"],
+            [ImportField.LocationType] = ["locationtype", "location type", "location_type"],
             [ImportField.Comment] = ["comment", "notes", "remarks", "note"],
 
             [ImportField.CardsOwned] = ["quantity", "count", "owned", "qty"],
