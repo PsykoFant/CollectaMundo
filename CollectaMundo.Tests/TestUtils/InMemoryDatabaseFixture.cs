@@ -5,10 +5,8 @@ using CollectaMundo.Infrastructure.CardDatabaseManagement.CardData;
 using CollectaMundo.Infrastructure.CardDatabaseManagement.SqlDictionaries;
 using CollectaMundo.Infrastructure.CardLegalities;
 using CsvHelper;
-using CsvHelper.Configuration;
 using System.Data.SQLite;
 using System.Diagnostics;
-using System.Globalization;
 using System.IO;
 
 namespace CollectaMundo.Tests.TestUtils
@@ -533,18 +531,17 @@ namespace CollectaMundo.Tests.TestUtils
             Debug.WriteLine($"Seeding database {tableName} with initial data from CSV files.");
 
             string csvData = await File.ReadAllTextAsync(filePath);
-            using var reader = new StringReader(csvData);
-            var config = new CsvConfiguration(CultureInfo.InvariantCulture)
+
+            var options = new CsvReaderOptions
             {
-                Delimiter = ";",
-                HasHeaderRecord = true,
-                Quote = '"',
-                BadDataFound = args => Debug.WriteLine($"Bad data found: {args.RawRecord}")
+                Separator = ';',
+                MissingField = CsvMissingFieldHandling.Throw,
+                OnMalformedRecord = record => Debug.WriteLine($"Bad data found: {record.RawRecord}")
             };
-            using var csv = new CsvReader(reader, config);
-            await csv.ReadAsync();
-            csv.ReadHeader();
-            var headers = csv.HeaderRecord!;
+
+            using var csv = CsvReader.FromText(csvData, options);
+            await csv.ReadHeaderAsync();
+            var headers = csv.Headers.ToArray();
             if (headers.Length == 0)
             {
                 throw new Exception("CSV file missing headers.");
@@ -578,7 +575,7 @@ namespace CollectaMundo.Tests.TestUtils
             {
                 for (int i = 0; i < headers.Length; i++)
                 {
-                    string field = csv.GetField(headers[i]) ?? string.Empty;
+                    string field = csv.GetString(i);
 
                     if (string.IsNullOrWhiteSpace(field))
                     {
@@ -612,7 +609,7 @@ namespace CollectaMundo.Tests.TestUtils
                 }
                 catch (Exception ex)
                 {
-                    string rawRecord = csv.Context.Parser?.RawRecord ?? "[no raw record available]";
+                    string rawRecord = System.Text.Encoding.UTF8.GetString(csv.RawRecord);
                     Debug.WriteLine($"Error inserting row {rowIndex} into table '{tableName}'. Raw row: {rawRecord}. Exception: {ex.Message}");
                     throw;
                 }

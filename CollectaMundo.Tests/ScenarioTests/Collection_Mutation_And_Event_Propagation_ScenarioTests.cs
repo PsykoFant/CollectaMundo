@@ -4,8 +4,6 @@ using CollectaMundo.DomainLogic.Filtering.Enums;
 using CollectaMundo.Tests.TestUtils;
 using CollectaMundo.ViewModels.ModifyCollection.ParameterModels;
 using CsvHelper;
-using CsvHelper.Configuration;
-using System.Globalization;
 using System.IO;
 using System.Windows.Input;
 
@@ -346,21 +344,23 @@ namespace CollectaMundo.Tests.ScenarioTests
             var output = Assert.IsType<MemoryStream>(_ctx.LastCsvOutput);
             var exportedRows = new List<(string? Uuid, string? IdProduct, string? ScryfallId, string? TcgplayerProductId, string? Quantity)>();
 
-            var csvConfig = new CsvConfiguration(CultureInfo.InvariantCulture)
+            var csvOptions = new CsvReaderOptions
             {
-                Delimiter = ";"
+                Separator = ';',
+                MalformedData = CsvMalformedDataHandling.Throw,
+                MissingField = CsvMissingFieldHandling.Throw
             };
 
-            using (var csvStream = new MemoryStream(output.ToArray()))
-            using (var textReader = new StreamReader(csvStream))
-            using (var csv = new CsvReader(textReader, csvConfig))
+            using (var csv = CsvReader.Create(output.ToArray(), csvOptions))
             {
-                Assert.True(csv.Read());
-                csv.ReadHeader();
-
                 while (csv.Read())
                 {
-                    exportedRows.Add((csv.GetField("uuid"), csv.GetField("idProduct"), csv.GetField("scryfallId"), csv.GetField("tcgplayerProductId"), csv.GetField("quantity")));
+                    exportedRows.Add((
+                        csv.GetString("uuid"),
+                        csv.GetString("idProduct"),
+                        csv.GetString("scryfallId"),
+                        csv.GetString("tcgplayerProductId"),
+                        csv.GetString("quantity")));
                 }
             }
 
@@ -679,17 +679,13 @@ namespace CollectaMundo.Tests.ScenarioTests
             var filteredCsvOutput = Assert.IsType<MemoryStream>(_ctx.LastCsvOutput);
             Assert.NotSame(previousCsvOutput, filteredCsvOutput);
 
-            using (var csvStream = new MemoryStream(filteredCsvOutput.ToArray()))
-            using (var textReader = new StreamReader(csvStream))
-            using (var csv = new CsvReader(textReader, csvConfig))
+            using (var csv = CsvReader.Create(filteredCsvOutput.ToArray(), csvOptions))
             {
-                Assert.True(csv.Read());
-                csv.ReadHeader();
-
                 Assert.True(csv.Read(), "Expected the Box 2 Otter marked for trade.");
-                Assert.Equal(uuidOtter, csv.GetField("uuid"));
-                Assert.Equal("smudgemark", csv.GetField("comment"));
-                Assert.Equal("1", csv.GetField("quantity"));
+
+                Assert.Equal(uuidOtter, csv.GetString("uuid"));
+                Assert.Equal("smudgemark", csv.GetString("comment"));
+                Assert.Equal("1", csv.GetString("quantity"));
 
                 Assert.False(csv.Read(), "Expected exactly one data row in the filtered trade list.");
             }
