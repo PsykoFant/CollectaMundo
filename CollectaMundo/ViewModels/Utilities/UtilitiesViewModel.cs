@@ -24,7 +24,7 @@ namespace CollectaMundo.ViewModels.Utilities
 
         // Visibility property
         [ObservableProperty]
-        private bool isUpdateDbButtonVisible;
+        public partial bool IsUpdateDbButtonVisible { get; set; }
 
 
         // Use cases: Export collection
@@ -111,7 +111,9 @@ namespace CollectaMundo.ViewModels.Utilities
             // Run check
             var result = await _cardDbManagementService.CheckForDbUpdatesAsync(token);
 
-            CompleteActionCommandUIFlow();
+            _userPromptService.DisposeOperationCancellationToken();
+            _operationOverlayController.Reset();
+            BusyStateRequested?.Invoke(this, false);
 
             // Show result
             switch (result.Code)
@@ -234,11 +236,6 @@ namespace CollectaMundo.ViewModels.Utilities
             _utilitiesNavigator.ShowHome();
             _userPromptService.ResetInteractionState();
             _operationOverlayController.Show(message, false);
-        }
-        private void CompleteActionCommandUIFlow()
-        {
-            _operationOverlayController.Reset();
-            BusyStateRequested?.Invoke(this, false);
         }
     }
 }
