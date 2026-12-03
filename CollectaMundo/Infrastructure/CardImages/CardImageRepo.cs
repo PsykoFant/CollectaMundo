@@ -30,7 +30,7 @@ namespace CollectaMundo.Infrastructure.CardImages
             }
             return null;
         }
-        public async Task<CardImageMetadata?> GetImageMetadataByUuidAsync(string uuid,SQLiteConnection conn)
+        public async Task<CardImageMetadata?> GetImageMetadataByUuidAsync(string uuid, SQLiteConnection conn)
         {
             const string sql = @"
                 SELECT

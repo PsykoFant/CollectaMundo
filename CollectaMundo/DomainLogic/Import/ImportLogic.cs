@@ -51,20 +51,9 @@ namespace CollectaMundo.DomainLogic.Import
             }
 
             int currentLine = 0;
-            while (!reader.EndOfStream)
+            while (await reader.ReadLineAsync(cancelToken) is string line)
             {
-                if (currentLine % 100 == 0)
-                {
-                    cancelToken.ThrowIfCancellationRequested();
-                }
-
-                string? line = await reader.ReadLineAsync(cancelToken);
                 currentLine++;
-
-                if (line is null)
-                {
-                    break; // or continue; but break is correct at EOF
-                }
 
                 if (IsEffectivelyEmptyCsvRow(line, delimiter))
                 {

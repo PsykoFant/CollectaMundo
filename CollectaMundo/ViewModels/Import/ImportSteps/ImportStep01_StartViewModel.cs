@@ -1,6 +1,5 @@
 ﻿using CollectaMundo.ApplicationServices.Shared.Operation;
 using CommunityToolkit.Mvvm.ComponentModel;
-using System.Windows;
 
 namespace CollectaMundo.ViewModels.Import.ImportSteps
 {

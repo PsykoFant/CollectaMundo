@@ -1,6 +1,4 @@
-﻿using System.Windows;
-using System.Windows.Controls;
-using CollectaMundo.ViewModels;
+﻿using System.Windows.Controls;
 
 namespace CollectaMundo.Views.ContentSection.Pages.SharedElements
 {
