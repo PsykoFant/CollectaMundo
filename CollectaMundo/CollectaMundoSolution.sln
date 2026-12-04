@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.8.34525.116
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12412.261
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CollectaMundo", "CollectaMundo.csproj", "{86FB2F77-52DD-4044-83D8-78695CCDF161}"
 EndProject
@@ -12,6 +12,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CollectaMundo.Tests", "..\CollectaMundo.Tests\CollectaMundo.Tests.csproj", "{6FD2EC8D-F725-486C-A91B-59F94138E1AE}"
+EndProject
+Project("{840C416C-B8F3-42BC-B0DD-F6BB14C9F8CB}") = "CollectaMundoSetup", "..\CollectaMundoSetup\CollectaMundoSetup.aiproj", "{28296658-8804-496A-95FF-BCB8399E9313}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -97,6 +99,38 @@ Global
 		{6FD2EC8D-F725-486C-A91B-59F94138E1AE}.Release|x64.Build.0 = Release|Any CPU
 		{6FD2EC8D-F725-486C-A91B-59F94138E1AE}.Release|x86.ActiveCfg = Release|Any CPU
 		{6FD2EC8D-F725-486C-A91B-59F94138E1AE}.Release|x86.Build.0 = Release|Any CPU
+		{28296658-8804-496A-95FF-BCB8399E9313}.All|Any CPU.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.All|Any CPU.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.All|ARM64.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.All|ARM64.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.All|x64.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.All|x64.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.All|x86.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.All|x86.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Debug|Any CPU.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Debug|Any CPU.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Debug|ARM64.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Debug|ARM64.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Debug|x64.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Debug|x64.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Debug|x86.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Debug|x86.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.DefaultBuild|Any CPU.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.DefaultBuild|Any CPU.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.DefaultBuild|ARM64.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.DefaultBuild|ARM64.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.DefaultBuild|x64.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.DefaultBuild|x64.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.DefaultBuild|x86.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.DefaultBuild|x86.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Release|Any CPU.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Release|Any CPU.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Release|ARM64.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Release|ARM64.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Release|x64.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Release|x64.Build.0 = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Release|x86.ActiveCfg = All
+		{28296658-8804-496A-95FF-BCB8399E9313}.Release|x86.Build.0 = All
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
