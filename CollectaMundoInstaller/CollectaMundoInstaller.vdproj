@@ -44,6 +44,14 @@
             "PrerequisitesLocation" = "2:1"
             "Url" = "8:"
             "ComponentsUrl" = "8:"
+                "Items"
+                {
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:.NETFramework,Version=v4.7.2"
+                    {
+                    "Name" = "8:Microsoft .NET Framework 4.7.2 (x86 and x64)"
+                    "ProductCode" = "8:.NETFramework,Version=v4.7.2"
+                    }
+                }
             }
         }
         "Release"
@@ -138,7 +146,7 @@
             }
             "{3C67513D-01DD-4637-8A68-80971EB9504F}:_B7B7F0DE18CD4047843201455BB74311"
             {
-            "DefaultLocation" = "8:[ProgramFiles64Folder][Manufacturer]\\[ProductName]"
+            "DefaultLocation" = "8:[LocalAppDataFolder]\\[ProductName]"
             "Name" = "8:#1925"
             "AlwaysCreate" = "11:FALSE"
             "Condition" = "8:"
@@ -163,7 +171,7 @@
         "Product"
         {
         "Name" = "8:Microsoft Visual Studio"
-        "ProductName" = "8:CollectaMundoInstaller"
+        "ProductName" = "8:CollectaMundo"
         "ProductCode" = "8:{3E155F8E-624C-42E3-8312-FFF76EFE4DDE}"
         "PackageCode" = "8:{3A021005-D887-4643-BE86-60A9036D453D}"
         "UpgradeCode" = "8:{AAD0FABD-003B-4AFF-9287-3555A9DE39F7}"
