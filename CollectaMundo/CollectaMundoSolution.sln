@@ -11,6 +11,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		..\CollectaMundoInstall.iss = ..\CollectaMundoInstall.iss
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Codex", "Codex", "{45E0DA33-5F32-4319-8AE5-C7DD2F98A878}"
+	ProjectSection(SolutionItems) = preProject
+		..\AGENTS.md = ..\AGENTS.md
+		..\.agents\skills\csharp-wpf-mentor\SKILL.md = ..\.agents\skills\csharp-wpf-mentor\SKILL.md
+		..\.codex\config.toml = ..\.codex\config.toml
+	EndProjectSection
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CollectaMundo.Tests", "..\CollectaMundo.Tests\CollectaMundo.Tests.csproj", "{6FD2EC8D-F725-486C-A91B-59F94138E1AE}"
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "CollectaMundoInstaller", "..\CollectaMundoInstaller\CollectaMundoInstaller.vdproj", "{E4A08330-C2F1-BC4D-DA67-ADF57D7D05C3}"
