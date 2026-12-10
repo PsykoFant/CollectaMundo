@@ -4,6 +4,7 @@ using CollectaMundo.DomainLogic.Shared;
 using CollectaMundo.DomainLogic.Shared.Factories;
 using CollectaMundo.Presentation.Parsing;
 using CollectaMundo.ViewModels.Models;
+using CsvHelper;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
@@ -16,140 +17,55 @@ namespace CollectaMundo.DomainLogic.Import
         #region Step 1
         public async Task<List<TempCardItem>> ParseCsvFileAsync(string filePath, IProgress<int> progress, CancellationToken cancelToken)
         {
-            var cardItems = new List<TempCardItem>();
-            var delimiter = ',';
+            cancelToken.ThrowIfCancellationRequested();
 
-            // Step 1: Estimate total lines
-            int totalLines = 0;
-            using (var counter = new StreamReader(filePath, Encoding.UTF8))
+            var options = new CsvReaderOptions
             {
-                while (await counter.ReadLineAsync(cancelToken) is not null)
-                {
-                    totalLines++;
-                }
-            }
+                SeparatorCandidates = ",;",
+                AllowLineBreaksInQuotes = true,
+                MalformedData = CsvMalformedDataHandling.Throw
+            };
 
-            // Step 2: Parse actual content
-            using var reader = new StreamReader(filePath, Encoding.UTF8);
-            string? header = await reader.ReadLineAsync(cancelToken);
-            if (header == null)
+            using var csv = CsvReader.FromFile(filePath, options);
+            await csv.ReadHeaderAsync(cancelToken);
+
+            var headers = csv.Headers.Select(header => header.Trim()).ToArray();
+            if (headers.Length < 2)
             {
-                return cardItems;
-            }
-
-            if (header.Contains(';'))
-            {
-                delimiter = ';';
-            }
-
-            var headers = ParseCsvLine(header, delimiter);
-
-            if (headers.Count < 2)
-            {
-                // Probably not a valid CSV — possibly a text file or malformed export
                 return [];
             }
 
-            int currentLine = 0;
-            while (await reader.ReadLineAsync(cancelToken) is string line)
+            var items = new List<TempCardItem>();
+            var fileLength = new FileInfo(filePath).Length;
+
+            while (await csv.ReadAsync(cancelToken))
             {
-                currentLine++;
-
-                if (IsEffectivelyEmptyCsvRow(line, delimiter))
-                {
-                    continue;
-                }
-
-                var values = ParseCsvLine(line, delimiter);
+                cancelToken.ThrowIfCancellationRequested();
 
                 var item = new TempCardItem();
+                var hasContent = false;
 
-                for (int i = 0; i < headers.Count; i++)
+                for (int i = 0; i < headers.Length; i++)
                 {
-                    string cleaned = RemoveUnwantedPrefixes(values.Count > i ? values[i] : string.Empty);
-                    item.CsvFields[headers[i]] = cleaned;
+                    var value = i < csv.FieldCount ? csv.GetString(i).Trim() : string.Empty;
+                    hasContent |= value.Length > 0;
+                    item.CsvFields[headers[i]] = RemoveUnwantedPrefixes(value);
                 }
 
-                cardItems.Add(item);
-
-                // Report progress every 100 lines (or adjust)
-                if (currentLine % 100 == 0 && totalLines > 0)
+                if (hasContent)
                 {
-                    int percent = (int)((double)currentLine / totalLines * 100);
-                    progress?.Report(percent);
-                }
-            }
-
-            // Ensure 100% reported at end
-            progress?.Report(100);
-
-            if (cardItems.Count == 0)
-            {
-                // File had header but no usable rows
-                return [];
-            }
-
-            return cardItems;
-        }
-        private static bool IsEffectivelyEmptyCsvRow(string line, char delimiter)
-        {
-            for (int i = 0; i < line.Length; i++)
-            {
-                char c = line[i];
-
-                // Ignore delimiters, quotes, and whitespace
-                if (c == delimiter || c == '"' || char.IsWhiteSpace(c))
-                {
-                    continue;
+                    items.Add(item);
                 }
 
-                // Found real content
-                return false;
-            }
-
-            // No meaningful characters found
-            return true;
-        }
-        private static List<string> ParseCsvLine(string line, char delimiter)
-        {
-            var result = new List<string>();
-            var sb = new StringBuilder();
-            bool inQuotes = false;
-
-            for (int i = 0; i < line.Length; i++)
-            {
-                char c = line[i];
-                if (inQuotes)
+                if (csv.RowNumber % 100 == 0 && fileLength > 0)
                 {
-                    if (c == '"')
-                    {
-                        if (i + 1 < line.Length && line[i + 1] == '"') { sb.Append('"'); i++; }
-                        else
-                        {
-                            inQuotes = false;
-                        }
-                    }
-                    else
-                    {
-                        sb.Append(c);
-                    }
-                }
-                else
-                {
-                    if (c == '"')
-                    {
-                        inQuotes = true;
-                    }
-                    else if (c == delimiter) { result.Add(sb.ToString().Trim()); sb.Clear(); }
-                    else
-                    {
-                        sb.Append(c);
-                    }
+                    var percent = (int)Math.Min(99, 100.0 * csv.ByteOffset / fileLength);
+                    progress.Report(percent);
                 }
             }
 
-            result.Add(sb.ToString().Trim());
-            return result;
+            progress.Report(100);
+            return items;
         }
         private static string RemoveUnwantedPrefixes(string input)
         {

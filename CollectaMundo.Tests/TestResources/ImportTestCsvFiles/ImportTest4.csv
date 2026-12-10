@@ -1,6 +1,7 @@
-UUID,Sted,locationType,Comment,Debug,Sell price,Sell price currency
-aff7557c-2e85-5bda-8231-d8f1e46b43c8,Binder 1,Storage,"water damage","Angel of Glory's Rise. Reuse the existing storage location.",15.1,usd
-aff7557c-2e85-5bda-8231-d8f1e46b43c8,Binder 2,Deck,"pen mark","Angel of Glory's Rise. Create Binder 2 as a deck.",1,gbp
-154a09f3-65e3-5821-bc02-bd972b3be676,Aggro Fish,Storage,,"Snapping Sailback. Reuse Aggro Fish by name and preserve its existing Deck type.",2.09,kr
-154a09f3-65e3-5821-bc02-bd972b3be676,Binder 3,,,"Snapping Sailback. Create Binder 3 as Storage because the imported type is blank.","2,50",EUR
-154a09f3-65e3-5821-bc02-bd972b3be676,,Deck,"my brother's, at least that's what he claims","Snapping Sailback. The blank location name leaves this card unassigned. Its comment gives it a distinct collection identity.",,
+UUID,Sted,locationType,Comment,Debug,Sell price,Sell price currency,CardsOwned
+aff7557c-2e85-5bda-8231-d8f1e46b43c8,Binder 1,Storage,"water damage
+marked ""front""","Angel of Glory's Rise. Reuse the existing storage location.",15.1,usd,5
+aff7557c-2e85-5bda-8231-d8f1e46b43c8,Binder 2,Deck,"pen mark","Angel of Glory's Rise. Create Binder 2 as a deck.",1,gbp,
+154a09f3-65e3-5821-bc02-bd972b3be676,Aggro Fish,Storage,,"Snapping Sailback. Reuse Aggro Fish by name and preserve its existing Deck type.",2.09,kr,
+154a09f3-65e3-5821-bc02-bd972b3be676,Binder 3,,,"Snapping Sailback. Create Binder 3 as Storage because the imported type is blank.","2,50",EUR,
+154a09f3-65e3-5821-bc02-bd972b3be676,,Deck,"my brother's, at least that's what he claims","Snapping Sailback. The blank location name leaves this card unassigned. Its comment gives it a distinct collection identity.",,,

@@ -1,0 +1,7 @@
+CardName;Finish;Language;uuid;Note;Location;Comment;CardsOwned
+Sokrates, Athenian Teacher;nonfoil;Gobligook;3c389f9c-e459-5b16-87b5-d51644f05b25;Test 1: Card, default to English, but English not available (assign with comment);Box 1;"This is a multiline comment. 
+It spans multiple lines.";5
+Grave Titan;nonfoil;English;0005283f-d113-5937-ba52-a30570bfb334;Test 2;Box 3;This spans multiple lines, but doesn't even have qoutes.
+here is the second line.
+Grave Titan;foil;English;0005283f-d113-5937-ba52-a30570bfb334;Test 3: Card, valid language chosen, but not available for card. Multiple options availabe (unimportable);Box 3;"This is a multiline comment.
+It spans multiple lines and it also has a word with ""escaped"" quotes.";5
