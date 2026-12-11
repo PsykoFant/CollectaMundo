@@ -93,6 +93,14 @@ namespace CollectaMundo.DomainLogic.Import
 
             var normalizedImport = importValue.Trim().ToLowerInvariant();
 
+            foreach (var (canonical, knownAliases) in aliasesForField)
+            {
+                if (knownAliases.Contains(normalizedImport, StringComparer.OrdinalIgnoreCase))
+                {
+                    return canonical;
+                }
+            }
+
             var tokens = normalizedImport.Split(
                 [' ', '-', '/', '\\', '_'],
                 StringSplitOptions.RemoveEmptyEntries);

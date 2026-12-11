@@ -871,9 +871,7 @@ namespace CollectaMundo.DomainLogic.Import
                         : string.Empty);
 
             // Rows to export (original temp rows that are unimportable)
-            var rows = importItems
-                .Where(i => warningsByKey.ContainsKey(i.TempItemImportKey))
-                .ToList();
+            var rows = importItems.Where(i => warningsByKey.ContainsKey(i.TempItemImportKey)).ToList();
 
             if (rows.Count == 0)
             {
@@ -881,7 +879,10 @@ namespace CollectaMundo.DomainLogic.Import
             }
 
             // Determine headers (original CSV headers + our warnings column)           
-            var headers = rows.SelectMany(r => r.CsvFields.Keys).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+            var headers = rows.SelectMany(row => row.CsvFields.Keys)
+                .Where(header => header != "collectaMundoUuidImportField" && header != "collectaMundoUuidsImportField")
+                .Distinct(StringComparer.Ordinal).ToList();
 
             // Add warnings column (avoid collision if CSV already had that header)
             const string warningsHeaderBase = "CollectaMundoWarnings";

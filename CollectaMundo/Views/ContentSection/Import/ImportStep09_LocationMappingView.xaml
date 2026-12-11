@@ -25,8 +25,7 @@
                     <Bold>Proceed</Bold> to use the selected destinations. Cards without a selected destination stay unassigned.
                 </Paragraph>
                 <Paragraph>
-                    Choose
-                    <Bold>Create missing locations</Bold> to also match unselected locations by name. Existing locations keep their type. New locations use the type from the import file, or Storage if no type was supplied.
+                    Choose <Bold>Create missing locations</Bold> to match unselected locations by name and create any that are missing. New locations are saved immediately and remain available if you cancel the card import. Existing locations keep their type. New locations use the type from the file, or Storage if none was supplied. 
                 </Paragraph>
             </FlowDocument>
         </FlowDocumentScrollViewer>
